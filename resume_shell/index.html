@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume Optimizer Shell</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- LEFT: sidebar (tool area) -->
+    <aside id="sidebar" class="sidebar" aria-label="工具区">
+      <div class="sidebar__header">
+        <div class="brand">
+          <div class="brand__title">Resume Optimizer</div>
+          <div class="brand__subtitle">Shell UI (Sidebar + Iframe)</div>
+        </div>
+        <button id="toggleBtn" class="btn btn--ghost" title="折叠/展开侧栏" aria-label="折叠/展开侧栏">
+          <span id="toggleIcon">⟨</span>
+        </button>
+      </div>
+
+      <div class="sidebar__content">
+        <div class="card">
+          <div class="card__title">使用方式</div>
+          <ol class="card__list">
+            <li>先启动 Gradio（右侧工作区）。</li>
+            <li>在右侧完成拆分、优化、导出。</li>
+            <li>左侧只提供快捷入口与状态提示。</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="card__title">快捷操作</div>
+          <div class="card__actions">
+            <button id="reloadBtn" class="btn btn--primary">刷新右侧</button>
+            <button id="openBtn" class="btn">新标签打开 Gradio</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__title">连接状态</div>
+          <div class="status">
+            <div class="status__row">
+              <span class="dot" id="dot"></span>
+              <span id="statusText">检测中…</span>
+            </div>
+            <div class="status__hint" id="statusHint">
+              如果一直离线，请确认 Gradio 正在运行：127.0.0.1:7860
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__title">可拖拽调整宽度</div>
+          <div class="card__hint">
+            拖动侧栏右边缘可调整宽度；点击右上角可折叠。宽度会自动记住。
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar__footer">
+        <div class="footnote">Local shell only • No data leaves your machine</div>
+      </div>
+    </aside>
+
+    <!-- DRAG HANDLE -->
+    <div id="dragHandle" class="drag-handle" title="拖拽调整侧栏宽度"></div>
+
+    <!-- RIGHT: fixed workspace -->
+    <main class="workspace" aria-label="工作区">
+      <div class="workspace__topbar">
+        <div class="workspace__title">工作区（Gradio）</div>
+        <div class="workspace__right">
+          <span class="pill">固定宽度</span>
+        </div>
+      </div>
+
+      <div class="workspace__frameWrap">
+        <iframe
+          id="gradioFrame"
+          class="workspace__frame"
+          src="http://127.0.0.1:7860"
+          title="Gradio App"
+          loading="eager"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

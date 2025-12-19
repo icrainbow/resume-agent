@@ -1,0 +1,13 @@
+# generated files
+outputs/
+__pycache__/
+*.pyc
+
+# env
+.env
+.env.local
+.venv/
+
+# OS
+.DS_Store
+
